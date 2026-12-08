@@ -16,6 +16,7 @@ const props = defineProps<{
   item: DesktopItem;
   selected: boolean;
   workspaceRef: HTMLElement | null;
+  isMobile: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -42,6 +43,7 @@ let moved = false;
 const { x, y, style, isDragging } = useDraggable(iconRef, {
   initialValue: props.item.position,
   containerElement: () => props.workspaceRef,
+  disabled: computed(() => props.isMobile),
   preventDefault: true,
 
   onStart(position) {
@@ -69,6 +71,19 @@ function handleOpen() {
 
   emit("open", props.item.id);
 }
+function handleClick() {
+  if (props.isMobile) {
+    emit("open", props.item.id);
+  } else {
+    emit("select", props.item.id);
+  }
+}
+
+function handleDoubleClick() {
+  if (!props.isMobile) {
+    handleOpen();
+  }
+}
 </script>
 
 <template>
@@ -80,10 +95,10 @@ function handleOpen() {
       'desktop-icon--selected': selected,
       'desktop-icon--dragging': isDragging,
     }"
-    :style="style"
     :aria-label="item.name"
-    @click="emit('select', item.id)"
-    @dblclick="handleOpen"
+    :style="isMobile ? undefined : style"
+    @click="handleClick"
+    @dblclick="handleDoubleClick"
     @keydown.enter.prevent="handleOpen"
   >
     <span class="desktop-icon__image">
@@ -120,6 +135,13 @@ function handleOpen() {
   border-radius: 8px;
   background: transparent;
   color: white;
+
+  @media (max-width: 767px) {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+  }
 
   cursor: pointer;
   user-select: none;

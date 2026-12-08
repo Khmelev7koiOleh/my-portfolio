@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref } from "vue";
 import { Icon } from "@iconify/vue";
 // const date = useNow({ interval: 1000 });
 
@@ -21,36 +22,53 @@ import { Icon } from "@iconify/vue";
 
 //   return `${weekday} ${month} ${day} ${time}`;
 // });
+
+const menuNavItems = ref([
+  {
+    link: "/icons/finder.png",
+    bin: false,
+    url: "/",
+  },
+  {
+    link: "/icons/vscode.png",
+    bin: false,
+    url: "/",
+  },
+  {
+    link: "/icons/github.png",
+    bin: false,
+    url: "https://github.com/Khmelev7koiOleh",
+  },
+  {
+    link: "/icons/figma.png",
+    bin: false,
+    url: "/",
+  },
+  {
+    link: "/icons/GPT.png",
+    bin: false,
+    url: "/",
+  },
+  {
+    link: "/icons/trash-empty.png",
+    bin: true,
+  },
+]);
 </script>
 <template>
   <div class="menubar">
     <nav class="menubar-nav">
-      <div class="menubar-nav__item">
-        <img src="/../public/icons/finder.png" alt="" width="65" height="65" />
-      </div>
-      <div class="menubar-nav__item">
-        <img src="/../public/icons/vscode.png" alt="" width="65" height="65" />
-      </div>
-      <div class="menubar-nav__item">
-        <a
-          href="https://github.com/Khmelev7koiOleh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img
-            src="/../public/icons/github.png"
-            alt=""
-            width="65"
-            height="65"
-          />
-        </a>
-      </div>
-      <div class="menubar-nav__item">
-        <img src="/../public/icons/figma.png" alt="" width="65" height="65" />
-      </div>
-      <div class="menubar-nav__item">
-        <img src="/../public/icons/GPT.png" alt="" width="65" height="65" />
-      </div>
+      <a
+        :href="item?.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        v-for="item in menuNavItems"
+        :key="item.link"
+        class="menubar-nav__item"
+        :class="{ 'menubar-nav__item--bin': item.bin }"
+      >
+        <img :src="item.link" alt="" class="menubar-nav__item__img" />
+      </a>
     </nav>
   </div>
 </template>
@@ -64,12 +82,17 @@ a {
   text-decoration: none;
   color: inherit;
 }
-
+.menubar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
 .menubar-nav {
   background-color: rgba(218, 196, 167, 0.05);
   backdrop-filter: blur(5px);
 
   display: flex;
+
   justify-content: center;
   padding-block: 8px;
 
@@ -93,10 +116,44 @@ a {
 .menubar-nav__item {
   border-radius: 10px;
   margin-inline: 10px;
+
   cursor: pointer;
-  transition: transform 0.3s ease-in-out;
-  &:hover {
-    transform: translateY(-8px);
+  img {
+    transition: transform 0.3s ease-in-out;
   }
+  &:hover {
+    img {
+      transform: translateY(-8px);
+    }
+  }
+
+  position: relative;
+
+  &--bin {
+    padding-left: 20px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+
+      height: 100%;
+      transform: translateY(0%);
+      align-self: center;
+      border: 0.5px solid #919191;
+    }
+  }
+}
+
+.menubar-nav__item__img {
+  width: 60px;
+  height: 60px;
+
+  @media (max-width: 767px) {
+    width: 45px;
+    height: 45px;
+  }
+  object-fit: contain;
 }
 </style>

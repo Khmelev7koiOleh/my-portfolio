@@ -52,11 +52,48 @@ a {
 }
 
 .menubar-nav {
-  background: #419ada;
   display: flex;
   padding-top: 2px;
   padding-bottom: 4px;
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(56, 140, 204, 0.85) 0%,
+    rgba(39, 125, 184, 0.85) 40%,
+    rgba(33, 100, 143, 0.9) 75%,
+    rgba(32, 79, 112, 0.95) 100%
+  );
+
+  backdrop-filter: blur(25px) saturate(160%);
+  -webkit-backdrop-filter: blur(25px) saturate(160%);
+
+  border: 1px solid rgba(160, 205, 255, 0.15);
+
+  // &::before {
+  //   content: "";
+  //   position: absolute;
+  //   inset: 0;
+
+  //   background: rgba(255, 255, 255, 0.15);
+  //   backdrop-filter: blur(12px);
+  //   -webkit-backdrop-filter: blur(12px);
+
+  //   border-radius: 12px;
+  //   z-index: -1;
+  // }
 }
+// .menubar-nav:before {
+//   content: "";
+//   position: absolute;
+//   inset: 0;
+
+//   background: rgba(255, 255, 255, 0.15);
+//   backdrop-filter: blur(12px);
+//   -webkit-backdrop-filter: blur(12px);
+
+//   border-radius: 12px;
+//   z-index: -1;
+// }
 .menubar-nav__list__left {
   display: flex;
 

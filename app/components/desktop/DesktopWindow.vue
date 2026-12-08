@@ -120,6 +120,23 @@ const ifDragging = computed<CSSProperties>(() => ({
     transform 0.3s ease-in-out;
   z-index: 100;
 
+  @media (max-width: 767px) {
+    .desktop-icon {
+      position: relative;
+
+      width: 100%;
+      min-width: 0;
+      height: auto;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+  }
+
   &__title {
     // for mac os
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;

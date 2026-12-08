@@ -11,7 +11,24 @@ import Chess from "../Chess.vue";
 
 import { TheChessboard } from "vue3-chessboard";
 import "vue3-chessboard/style.css";
+import WeatherWidget from "../widgets/WeatherWidget.vue";
 
+import { useBreakpoints } from "@vueuse/core";
+
+const breakpoints = useBreakpoints({ mobile: 768 }, { ssrWidth: 1024 });
+
+const isMobile = breakpoints.smaller("mobile");
+const {
+  formattedDate,
+  date,
+  currentTime,
+  currentDay,
+  currentWeek,
+  currentMonth,
+} = useDate();
+const getTime = computed(() => {
+  return currentTime.value;
+});
 const items = ref<DesktopItem[]>([
   {
     id: "projects",
@@ -93,23 +110,28 @@ function moveItem(id: string, x: number, y: number) {
 
 <template>
   <main class="desktop">
-    <HeaderMenuBar />
+    <HeaderMenuBar v-if="!isMobile" />
 
+    <div v-if="isMobile" class="desktop__time">{{ currentTime }}</div>
+    <WeatherWidget city="Minden" class="desktop__widgets" />
     <section
       ref="workspaceRef"
       class="desktop__workspace"
       @click.self="selectedId = null"
     >
-      <DesktopIcon
-        v-for="item in items"
-        :key="item.id"
-        :item="item"
-        :selected="selectedId === item.id"
-        :workspace-ref="workspaceRef"
-        @select="selectItem"
-        @open="openItem"
-        @move="moveItem"
-      />
+      <div class="desktop__icons">
+        <DesktopIcon
+          v-for="item in items"
+          :key="item.id"
+          :item="item"
+          :selected="selectedId === item.id"
+          :workspace-ref="workspaceRef"
+          :is-mobile="isMobile"
+          @select="selectItem"
+          @open="openItem"
+          @move="moveItem"
+        />
+      </div>
       <!-- <div class="chess-app">
         <Chess />
       </div> -->
@@ -134,6 +156,7 @@ function moveItem(id: string, x: number, y: number) {
         />
       </DesktopWindow>
     </section>
+
     <FooterMenuBar />
     <Dock />
   </main>
@@ -161,10 +184,54 @@ function moveItem(id: string, x: number, y: number) {
   background-position: center;
   background-repeat: no-repeat;
 
+  &__time {
+    display: flex;
+    justify-content: center;
+    color: white;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 50px;
+    margin-top: 10px;
+  }
+  &__icons {
+    position: static;
+  }
+
+  @media (max-width: 767px) {
+    &__icons {
+      width: 100%;
+
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px 8px;
+
+      padding: 10px 10px;
+    }
+  }
+
   &__workspace {
     position: relative;
     flex: 1;
     min-height: 0;
+  }
+  &__widgets {
+    @media (min-width: 767px) {
+      position: absolute;
+      top: 80px;
+      right: 24px;
+    }
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    z-index: 2;
+
+    @media (max-width: 767px) {
+      display: flex;
+      justify-self: start;
+      align-self: center;
+      margin-block: 10px;
+    }
   }
 }
 </style>

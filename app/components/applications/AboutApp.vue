@@ -4,14 +4,7 @@ defineProps<{
 }>();
 </script>
 
-<template>
-  <iframe
-    src="/cv.pdf"
-    class="pdf-viewer"
-    :class="{ 'pdf-viewer--maximized': maximized }"
-    title="My CV"
-  />
-</template>
+<template>about</template>
 
 <style scoped lang="scss">
 .pdf-viewer {
