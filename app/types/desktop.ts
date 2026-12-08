@@ -8,4 +8,5 @@ export interface DesktopItem {
     x: number;
     y: number;
   };
+  deleted: boolean;
 }

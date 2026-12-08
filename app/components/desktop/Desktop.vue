@@ -35,24 +35,21 @@ const items = ref<DesktopItem[]>([
     name: "Projects",
     type: "folder",
     position: { x: 32, y: 35 },
+    deleted: false,
   },
   {
     id: "cv",
     name: "Lebenslauf.pdf",
     type: "file",
     position: { x: 32, y: 150 },
+    deleted: false,
   },
   {
     id: "about",
     name: "About Me",
     type: "user",
     position: { x: 32, y: 265 },
-  },
-  {
-    id: "contact",
-    name: "Contact",
-    type: "mail",
-    position: { x: 32, y: 380 },
+    deleted: false,
   },
 
   {
@@ -60,6 +57,7 @@ const items = ref<DesktopItem[]>([
     name: "Chess",
     type: "chess",
     position: { x: 152, y: 35 },
+    deleted: false,
   },
 ]);
 const workspaceRef = ref<HTMLElement | null>(null);
@@ -189,8 +187,8 @@ function moveItem(id: string, x: number, y: number) {
     justify-content: center;
     color: white;
     font-family: "Courier New", Courier, monospace;
-    font-size: 50px;
-    margin-top: 10px;
+    font-size: 70px;
+    margin-top: 20px;
   }
   &__icons {
     position: static;
