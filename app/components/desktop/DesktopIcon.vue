@@ -28,8 +28,8 @@ const emit = defineEmits<{
 const iconRef = ref<HTMLElement | null>(null);
 
 const icons = {
-  folder: Folder,
-  file: FileText,
+  folder: "/icons/folder.png",
+  file: "/icons/cv.pdf.png",
   user: "/icons/gallery.png",
   mail: Mail,
   chess: "/icons/chess.png",
@@ -108,7 +108,7 @@ function handleDoubleClick() {
         :alt="item.name"
         class="desktop-icon__custom-image"
         draggable="false"
-        width="48"
+        width="60"
       />
 
       <component :is="iconComponent" v-else :size="48" :stroke-width="1.5" />
@@ -155,7 +155,11 @@ function handleDoubleClick() {
     height: 58px;
     color: #9dd8ff;
   }
-
+  &__custom-image {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+  }
   &__name {
     max-width: 100%;
     padding: 3px 6px;

@@ -18,7 +18,7 @@ defineProps<{
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 450px;
+  min-height: 100vh;
   border: none;
 
   padding-bottom: 60px;

@@ -104,6 +104,13 @@ function moveItem(id: string, x: number, y: number) {
 
   item.position = { x, y };
 }
+const isMobileMode = () => {
+  if (isMobile.value) {
+    maximizeWindow.value = true;
+  } else {
+    maximizeWindow.value = false;
+  }
+};
 </script>
 
 <template>

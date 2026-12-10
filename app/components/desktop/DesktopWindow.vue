@@ -67,6 +67,12 @@ const ifDragging = computed<CSSProperties>(() => ({
   cursor: isDragging.value ? "grabbing" : "grab",
   pointerEvents: isDragging.value ? "none" : "auto",
 }));
+
+watch(isMobile, (newValue) => {
+  if (newValue) {
+    maximize.value = true;
+  }
+});
 </script>
 
 <template>
