@@ -30,7 +30,7 @@ const iconRef = ref<HTMLElement | null>(null);
 const icons = {
   folder: Folder,
   file: FileText,
-  user: UserRound,
+  user: "/icons/gallery.png",
   mail: Mail,
   chess: "/icons/chess.png",
 };

@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { Icon } from "@iconify/vue";
+import { useBreakpoints } from "@vueuse/core";
+
+const breakpoints = useBreakpoints({ mobile: 768 }, { ssrWidth: 1024 });
+
+const isMobile = breakpoints.smaller("mobile");
 // const date = useNow({ interval: 1000 });
 
 // const formattedDate = computed(() => {
@@ -54,21 +59,32 @@ const menuNavItems = ref([
     bin: true,
   },
 ]);
+
+const showOnMobile = (value: boolean) => {
+  if (isMobile.value && value) {
+    return false;
+  } else if (!isMobile.value && value) {
+    return true;
+  } else {
+    return true;
+  }
+};
 </script>
 <template>
   <div class="menubar">
     <nav class="menubar-nav">
-      <a
-        :href="item?.url"
-        target="_blank"
-        rel="noopener noreferrer"
-        v-for="item in menuNavItems"
-        :key="item.link"
-        class="menubar-nav__item"
-        :class="{ 'menubar-nav__item--bin': item.bin }"
-      >
-        <img :src="item.link" alt="" class="menubar-nav__item__img" />
-      </a>
+      <template v-for="item in menuNavItems" :key="item.link">
+        <a
+          v-if="showOnMobile(item.bin)"
+          :href="item?.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="menubar-nav__item"
+          :class="{ 'menubar-nav__item--bin': item.bin && !isMobile }"
+        >
+          <img :src="item.link" alt="" class="menubar-nav__item__img" />
+        </a>
+      </template>
     </nav>
   </div>
 </template>
@@ -92,32 +108,31 @@ a {
   backdrop-filter: blur(5px);
 
   display: flex;
+  gap: 15px;
 
-  justify-content: center;
   padding-block: 8px;
-
-  margin-inline: 50px;
+  padding-inline: 10px;
   margin-block: 10px;
   border-radius: 25px;
   position: relative;
 }
-.menubar-nav:before {
-  position: absolute;
-  content: "";
-  backdrop-filter: blur(3px);
-  inset: 0;
-  z-index: -1;
-  border-radius: 0 0 8px 8px;
-}
+// .menubar-nav:before {
+//   position: absolute;
+//   content: "";
+//   backdrop-filter: blur(3px);
+//   inset: 0;
+//   z-index: -1;
+//   border-radius: 0 0 8px 8px;
+// }
 
 // .menubar-nav__list__right {
 //   margin-left: auto;
 // }
 .menubar-nav__item {
-  border-radius: 10px;
-  margin-inline: 10px;
+  display: flex;
 
   cursor: pointer;
+
   img {
     transition: transform 0.3s ease-in-out;
   }
@@ -151,8 +166,8 @@ a {
   height: 60px;
 
   @media (max-width: 767px) {
-    width: 45px;
-    height: 45px;
+    width: 50px;
+    height: 50px;
   }
   object-fit: contain;
 }

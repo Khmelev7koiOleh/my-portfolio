@@ -4,7 +4,7 @@ defineProps<{
 }>();
 </script>
 
-<template>about</template>
+<template>Photo</template>
 
 <style scoped lang="scss">
 .pdf-viewer {

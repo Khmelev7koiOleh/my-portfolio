@@ -5,7 +5,7 @@ import HeaderMenuBar from "./HeaderMenuBar.vue";
 import FooterMenuBar from "./FooterMenuBar.vue";
 import CvApp from "../applications/CvApp.vue";
 import ProjectsApp from "../applications/ProjectsApp.vue";
-import AboutApp from "../applications/AboutApp.vue";
+import PhotoApp from "../applications/PhotoApp.vue";
 import ContactApp from "../applications/ContactApp.vue";
 import Chess from "../Chess.vue";
 
@@ -45,8 +45,8 @@ const items = ref<DesktopItem[]>([
     deleted: false,
   },
   {
-    id: "about",
-    name: "About Me",
+    id: "Photo",
+    name: "Photo",
     type: "user",
     position: { x: 32, y: 265 },
     deleted: false,
@@ -67,7 +67,7 @@ const activeItem = ref<string | null>(null);
 const applications = {
   cv: CvApp,
   projects: ProjectsApp,
-  about: AboutApp,
+  Photo: PhotoApp,
   contact: ContactApp,
   chess: Chess,
 };
@@ -150,7 +150,7 @@ function moveItem(id: string, x: number, y: number) {
           class="desktop__component"
           v-if="activeComponent"
           :is="activeComponent"
-          :maximized="maximizeWindow"
+          :maximized="isMobile ? maximizeWindow : false"
         />
       </DesktopWindow>
     </section>
@@ -188,7 +188,7 @@ function moveItem(id: string, x: number, y: number) {
     color: white;
     font-family: "Courier New", Courier, monospace;
     font-size: 70px;
-    margin-top: 20px;
+    margin-block: 30px;
   }
   &__icons {
     position: static;

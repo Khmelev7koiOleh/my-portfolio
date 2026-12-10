@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { ref, computed, type CSSProperties } from "vue";
 import { useDraggable } from "@vueuse/core";
+import { useBreakpoints } from "@vueuse/core";
 
+const breakpoints = useBreakpoints({ mobile: 768 }, { ssrWidth: 1024 });
+
+const isMobile = breakpoints.smaller("mobile");
 const props = defineProps<{
   title: string;
 }>();
