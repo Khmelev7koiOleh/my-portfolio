@@ -7,6 +7,7 @@ import CvApp from "../applications/CvApp.vue";
 import ProjectsApp from "../applications/ProjectsApp.vue";
 import PhotoApp from "../applications/PhotoApp.vue";
 import ContactApp from "../applications/ContactApp.vue";
+import TrashApp from "../applications/TrashApp.vue";
 import Chess from "../Chess.vue";
 
 import { TheChessboard } from "vue3-chessboard";
@@ -18,62 +19,33 @@ import { useBreakpoints } from "@vueuse/core";
 const breakpoints = useBreakpoints({ mobile: 768 }, { ssrWidth: 1024 });
 
 const isMobile = breakpoints.smaller("mobile");
+
+import { storeToRefs } from "pinia";
+import { useDesktopItemsStore } from "~/stores/desktopItems";
+import { applications } from "~/config/applications";
+const itemsStore = useDesktopItemsStore();
+
+const {
+  visibleItems,
+  deletedItems,
+  trashCount,
+  maximizeWindow,
+  activeWindow,
+  selectedId,
+  workspaceRef,
+} = storeToRefs(itemsStore);
+
+const { moveItem, moveToTrash, editName, restoreItem, openItem, appId } =
+  itemsStore;
 const {
   formattedDate,
   date,
   currentTime,
   currentDay,
-  currentWeek,
+  currentWeekday,
   currentMonth,
 } = useDate();
-const getTime = computed(() => {
-  return currentTime.value;
-});
-const items = ref<DesktopItem[]>([
-  {
-    id: "projects",
-    name: "Projects",
-    type: "folder",
-    position: { x: 32, y: 35 },
-    deleted: false,
-  },
-  {
-    id: "cv",
-    name: "Lebenslauf.pdf",
-    type: "file",
-    position: { x: 32, y: 150 },
-    deleted: false,
-  },
-  {
-    id: "Photo",
-    name: "Photo",
-    type: "user",
-    position: { x: 32, y: 265 },
-    deleted: false,
-  },
 
-  {
-    id: "chess",
-    name: "Chess",
-    type: "chess",
-    position: { x: 152, y: 35 },
-    deleted: false,
-  },
-]);
-const workspaceRef = ref<HTMLElement | null>(null);
-const selectedId = ref<string | null>(null);
-const activeItem = ref<string | null>(null);
-
-const applications = {
-  cv: CvApp,
-  projects: ProjectsApp,
-  Photo: PhotoApp,
-  contact: ContactApp,
-  chess: Chess,
-};
-type AppId = keyof typeof applications;
-const activeWindow = ref<AppId | null>(null);
-const maximizeWindow = ref(false);
 const activeComponent = computed(() => {
   if (activeWindow.value == null) return;
   else return applications[activeWindow.value];
@@ -82,35 +54,21 @@ function selectItem(id: string) {
   selectedId.value = id;
 }
 
-function isAppId(id: string): id is AppId {
-  return Object.prototype.hasOwnProperty.call(applications, id);
-}
-
-function openItem(id: string) {
-  if (!isAppId(id)) return;
+const closeWindow = () => {
+  activeWindow.value = null;
+  maximizeWindow.value = false;
+};
+function deleteItem(id: string) {
+  itemsStore.moveToTrash(id);
 
   if (activeWindow.value === id) {
-    activeWindow.value = null;
-  } else {
-    activeWindow.value = id;
+    closeWindow();
   }
 
-  maximizeWindow.value = false;
-}
-function moveItem(id: string, x: number, y: number) {
-  const item = items.value.find((item) => item.id === id);
-
-  if (!item) return;
-
-  item.position = { x, y };
-}
-const isMobileMode = () => {
-  if (isMobile.value) {
-    maximizeWindow.value = true;
-  } else {
-    maximizeWindow.value = false;
+  if (selectedId.value === id) {
+    selectedId.value = null;
   }
-};
+}
 </script>
 
 <template>
@@ -126,7 +84,7 @@ const isMobileMode = () => {
     >
       <div class="desktop__icons">
         <DesktopIcon
-          v-for="item in items"
+          v-for="item in visibleItems"
           :key="item.id"
           :item="item"
           :selected="selectedId === item.id"
@@ -135,6 +93,8 @@ const isMobileMode = () => {
           @select="selectItem"
           @open="openItem"
           @move="moveItem"
+          @move-to-trash="deleteItem"
+          @rename="editName"
         />
       </div>
       <!-- <div class="chess-app">
@@ -160,9 +120,9 @@ const isMobileMode = () => {
           :maximized="isMobile ? maximizeWindow : false"
         />
       </DesktopWindow>
+      <FooterMenuBar class="footer" />
     </section>
 
-    <FooterMenuBar />
     <Dock />
   </main>
 </template>
@@ -238,5 +198,12 @@ const isMobileMode = () => {
       margin-block: 10px;
     }
   }
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
 }
 </style>

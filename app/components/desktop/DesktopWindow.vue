@@ -94,11 +94,13 @@ watch(isMobile, (newValue) => {
           @click.stop="emit('close')"
         />
         <button
+          v-if="!isMobile"
           class="desktop-window__control desktop-window__control--minimize"
           aria-label="Minimize window"
-          @click.stop="minimize = !minimize"
+          @click.stop="emit('close')"
         />
         <button
+          v-if="!isMobile"
           class="desktop-window__control desktop-window__control--maximize"
           aria-label="Maximize window"
           @click.stop="onMaximize"

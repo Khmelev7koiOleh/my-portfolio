@@ -6,56 +6,59 @@ import { useBreakpoints } from "@vueuse/core";
 const breakpoints = useBreakpoints({ mobile: 768 }, { ssrWidth: 1024 });
 
 const isMobile = breakpoints.smaller("mobile");
-// const date = useNow({ interval: 1000 });
 
-// const formattedDate = computed(() => {
-//   const weekday = date.value.toLocaleDateString("en-US", {
-//     weekday: "short",
-//   });
+import { storeToRefs } from "pinia";
 
-//   const month = date.value.toLocaleDateString("en-US", {
-//     month: "short",
-//   });
+import { useDesktopItemsStore } from "~/stores/desktopItems";
+import { applications } from "~/config/applications";
+const itemsStore = useDesktopItemsStore();
 
-//   const day = date.value.getDate();
+const { visibleItems, deletedItems, trashCount, maximizeWindow, activeWindow } =
+  storeToRefs(itemsStore);
 
-//   const time = date.value.toLocaleTimeString("en-GB", {
-//     hour: "2-digit",
-//     minute: "2-digit",
-//     hour12: false,
-//   });
+const { moveItem, moveToTrash, editName, restoreItem, openItem, appId } =
+  itemsStore;
 
-//   return `${weekday} ${month} ${day} ${time}`;
-// });
-
+const { trashHovered } = storeToRefs(itemsStore);
+const isTrashEmpty = computed(() => {
+  if (deletedItems.value.length) {
+    return "/icons/trash-full.png";
+  } else return "/icons/trash-empty.png";
+});
 const menuNavItems = ref([
   {
+    id: "finder",
     link: "/icons/finder.png",
     bin: false,
     url: "/",
   },
   {
+    id: "vscode",
     link: "/icons/vscode.png",
     bin: false,
     url: "/",
   },
   {
+    id: "github",
     link: "/icons/github.png",
     bin: false,
     url: "https://github.com/Khmelev7koiOleh",
   },
   {
+    id: "figma",
     link: "/icons/figma.png",
     bin: false,
     url: "/",
   },
   {
+    id: "gpt",
     link: "/icons/GPT.png",
     bin: false,
     url: "/",
   },
   {
-    link: "/icons/trash-empty.png",
+    id: "trash",
+    link: isTrashEmpty,
     bin: true,
   },
 ]);
@@ -73,16 +76,25 @@ const showOnMobile = (value: boolean) => {
 <template>
   <div class="menubar">
     <nav class="menubar-nav">
-      <template v-for="item in menuNavItems" :key="item.link">
+      <template v-for="item in menuNavItems" :key="item.id">
         <a
           v-if="showOnMobile(item.bin)"
+          :data-trash-dropzone="item.bin ? '' : null"
           :href="item?.url"
           target="_blank"
           rel="noopener noreferrer"
           class="menubar-nav__item"
-          :class="{ 'menubar-nav__item--bin': item.bin && !isMobile }"
+          :class="[
+            { 'menubar-nav__item--bin': item.bin && !isMobile },
+            { 'trash-icon--hovered': trashHovered && item.bin && !isMobile },
+          ]"
         >
-          <img :src="item.link" alt="" class="menubar-nav__item__img" />
+          <img
+            @click="openItem(item.id)"
+            :src="item.link"
+            alt=""
+            class="menubar-nav__item__img"
+          />
         </a>
       </template>
     </nav>
@@ -170,5 +182,17 @@ a {
     height: 50px;
   }
   object-fit: contain;
+}
+
+.trash-icon {
+  img {
+    transition: scale 0.3s ease-in-out;
+  }
+
+  &--hovered {
+    img {
+      transform: scale(1.1);
+    }
+  }
 }
 </style>
