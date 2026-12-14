@@ -123,7 +123,7 @@ watch(isMobile, (newValue) => {
   border: 1px solid rgb(255 255 255 / 20%);
   border-radius: 12px;
   overflow: hidden;
-  background: #f5f5f7;
+  background: #dedede;
   color: #1f2937;
   box-shadow: 0 20px 60px rgb(0 0 0 / 35%);
   transition:
@@ -177,8 +177,8 @@ watch(isMobile, (newValue) => {
   }
 
   &__control {
-    width: 12px;
-    height: 12px;
+    width: 15px;
+    height: 15px;
     padding: 0;
     border: none;
     border-radius: 50%;

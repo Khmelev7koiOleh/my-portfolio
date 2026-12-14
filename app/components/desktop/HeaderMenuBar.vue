@@ -25,9 +25,13 @@ const formattedDate = computed(() => {
   <div class="menubar">
     <nav class="menubar-nav">
       <ul class="menubar-nav__list__left">
-        <li class="menubar-nav__item"><a href="#">@</a></li>
+        <li class="menubar-nav__item">
+          <a href="#"
+            ><img src="/icons/logo.svg" alt="" width="18" height="18" />
+          </a>
+        </li>
         <li class="menubar-nav__item"><a href="#">File</a></li>
-        <li class="menubar-nav__item"><a href="#">Edit</a></li>
+        <li class="menubar-nav__item"><a href="#">Profile</a></li>
         <li class="menubar-nav__item"><a href="#">View</a></li>
         <li class="menubar-nav__item"><a href="#">Help</a></li>
       </ul>
@@ -54,7 +58,7 @@ a {
 .menubar-nav {
   display: flex;
   padding-top: 2px;
-  padding-bottom: 4px;
+  padding-bottom: 2px;
   position: relative;
   background: linear-gradient(
     180deg,
@@ -106,8 +110,10 @@ a {
 }
 .menubar-nav__item {
   color: white;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  font-size: 14px;
+  font-family:
+    "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  font-size: 13px;
   line-height: 1.5;
   padding: 4px 15px;
   border-radius: 20px;
@@ -120,8 +126,10 @@ a {
 
 .menubar-nav__time {
   color: white;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  font-size: 14px;
+  font-family:
+    "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  font-size: 13px;
   line-height: 1.5;
   padding: 4px 15px;
 }

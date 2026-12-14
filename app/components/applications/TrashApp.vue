@@ -60,12 +60,14 @@ function deleteItem(id: string) {
         @click="emptyTrash"
         v-if="deletedItems.length > 0"
       >
-        Empty Trash
+        Empty
       </button>
       <button @click="restoreAll" v-if="deletedItems.length > 0">
         Restore All
       </button>
-      <p v-if="deletedItems.length === 0">Trash is empty</p>
+      <p v-if="deletedItems.length === 0" class="trash-app__message">
+        Trash is empty
+      </p>
     </div>
     <div class="trash-items" data-no-drag>
       <DesktopIcon
@@ -117,42 +119,44 @@ a {
 }
 .trash-items {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
   flex-wrap: wrap;
-
   border-radius: 12px;
   overflow: hidden;
-  background: #f5f5f7;
+
   color: #1f2937;
 }
 .trash-app {
   display: flex;
-
+  justify-content: end;
   gap: 10px;
   padding: 10px;
-  border: 1px solid rgb(255 255 255 / 20%);
-  border-radius: 12px;
+
   overflow: hidden;
-  background: #f5f5f7;
   color: #1f2937;
-  position: relative;
-  &::after {
-    content: "";
-    position: absolute;
+  &__message {
     width: 100%;
-    height: 1px;
-    left: 0;
-    bottom: 0;
-    background-color: #000;
+    text-align: center;
+    font-family: "Courier New", Courier, monospace;
   }
+  // position: relative;
+  // &::after {
+  //   content: "";
+  //   position: absolute;
+  //   width: 100%;
+  //   height: 1px;
+  //   left: 0;
+  //   bottom: 0;
+  //   background-color: #000;
+  // }
 
   button {
-    background: #1f2937;
+    background: #414347;
     color: #f5f5f7;
     padding: 5px 10px;
     border-radius: 5px;
     border: none;
-
+    font-size: 12px;
     cursor: pointer;
 
     &:disabled {

@@ -69,10 +69,17 @@ function deleteItem(id: string) {
     selectedId.value = null;
   }
 }
+
+const mounted = ref(false);
+onMounted(() => {
+  setTimeout(() => {
+    mounted.value = true;
+  }, 1);
+});
 </script>
 
 <template>
-  <main class="desktop">
+  <main class="desktop" :class="mounted ? 'desktop--mounted' : ''">
     <HeaderMenuBar v-if="!isMobile" />
 
     <div v-if="isMobile" class="desktop__time">{{ currentTime }}</div>
@@ -97,15 +104,6 @@ function deleteItem(id: string) {
           @rename="editName"
         />
       </div>
-      <!-- <div class="chess-app">
-        <Chess />
-      </div> -->
-
-      <!-- <div class="chess-app" data-no-drag>
-        <ClientOnly>
-          <TheChessboard />
-        </ClientOnly>
-      </div> -->
 
       <DesktopWindow
         v-if="activeWindow"
@@ -148,6 +146,11 @@ function deleteItem(id: string) {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  opacity: 0.1;
+  transition: opacity 1s ease-in;
+  &--mounted {
+    opacity: 1;
+  }
 
   &__time {
     display: flex;
@@ -155,7 +158,10 @@ function deleteItem(id: string) {
     color: white;
     font-family: "Courier New", Courier, monospace;
     font-size: 70px;
-    margin-block: 30px;
+
+    @media (max-width: 767px) {
+      margin-block: 20px;
+    }
   }
   &__icons {
     position: static;
@@ -166,10 +172,9 @@ function deleteItem(id: string) {
       width: 100%;
 
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px 8px;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
 
-      padding: 10px 10px;
+      gap: 10px 8px;
     }
   }
 

@@ -156,6 +156,13 @@ function handleOpen() {
   emit("open", props.item.id);
 }
 function handleClick() {
+  if (longPressTriggered.value) {
+    longPressTriggered.value = false;
+    return;
+  }
+
+  if (onMenuOpen.value || isRenaming.value) return;
+
   if (props.isMobile) {
     emit("open", props.item.id);
   } else {
@@ -169,22 +176,22 @@ function handleDoubleClick() {
   }
 }
 
-const handleContextMenu = (
-  event: MouseEvent | PointerEvent,
-  value: boolean,
-) => {
+const longPressTriggered = ref(false);
+
+function handleContextMenu(event: MouseEvent | PointerEvent) {
   event.preventDefault();
 
-  if (value) {
-    onMenuOpen.value = true;
-  }
-};
+  emit("select", props.item.id);
+  onMenuOpen.value = true;
+}
+
 onLongPress(
   iconRef,
   (event) => {
-    if (isDragging.value) return;
+    if (!props.isMobile || isDragging.value || isRenaming.value) return;
 
-    handleContextMenu(event, props.selected);
+    longPressTriggered.value = true;
+    handleContextMenu(event);
   },
   {
     delay: 500,
@@ -216,7 +223,7 @@ watch(
     :style="isMobile || unPositioned ? undefined : style"
     @click="handleClick"
     @dblclick="handleDoubleClick"
-    @contextmenu="handleContextMenu($event, selected)"
+    @contextmenu="handleContextMenu($event)"
   >
     <span class="desktop-icon__image">
       <img
@@ -250,7 +257,7 @@ watch(
       </span>
     </span>
 
-    <div class="desktop-icon__menu" v-if="onMenuOpen">
+    <div v-if="onMenuOpen" class="desktop-icon__menu">
       <ul class="desktop-icon__menu-list">
         <li class="desktop-icon__menu-item" @click="emit('open', item.id)">
           <component :is="ExternalLink" :size="16"></component>
@@ -261,7 +268,7 @@ watch(
           @click="emit('move-to-trash', item.id)"
         >
           <component :is="Trash2" :size="16"></component>
-          <span>Move to Trash</span>
+          <span>To Trash</span>
         </li>
         <li class="desktop-icon__menu-item" @click="startRename">
           <component :is="Edit3" :size="14"></component>
@@ -275,6 +282,7 @@ watch(
 <style scoped lang="scss">
 .desktop-icon {
   position: absolute;
+
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -289,7 +297,7 @@ watch(
   color: white;
 
   @media (max-width: 767px) {
-    position: static;
+    position: relative;
     width: 100%;
     min-width: 0;
     height: auto;
@@ -340,9 +348,13 @@ watch(
   }
   &__menu {
     position: absolute;
-    top: -40%;
-    left: 90%;
+    top: -100%;
+    left: 0%;
 
+    @media (min-width: 767px) {
+      top: -40%;
+      left: 90%;
+    }
     width: 150px;
     margin-top: 4px;
     background-color: rgba(5, 4, 4, 0.413);

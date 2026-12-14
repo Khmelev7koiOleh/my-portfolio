@@ -48,13 +48,13 @@ const menuNavItems = ref([
     id: "figma",
     link: "/icons/figma.png",
     bin: false,
-    url: "/",
+    url: "https://www.figma.com/",
   },
   {
     id: "gpt",
     link: "/icons/GPT.png",
     bin: false,
-    url: "/",
+    url: "https://chatgpt.com/",
   },
   {
     id: "trash",

@@ -221,7 +221,7 @@ onUnmounted(() => {
 <style scoped lang="scss">
 .weather-widget {
   width: 280px;
-  padding: 18px;
+  padding: 15px;
   border-radius: 18px;
   border: 1px solid rgb(255 255 255 / 20%);
 
@@ -269,11 +269,11 @@ onUnmounted(() => {
 
   &__main {
     justify-content: space-between;
-    margin-top: 12px;
+    margin-top: 4px;
 
     h2 {
       margin: 0;
-      font-size: 50px;
+      font-size: 35px;
       font-weight: 400;
       line-height: 1.1;
     }
@@ -286,14 +286,14 @@ onUnmounted(() => {
   }
 
   &__condition-icon {
-    color: #ffe3a3;
+    color: white;
   }
 
   &__details {
     justify-content: space-between;
     gap: 10px;
-    margin-top: 20px;
-    padding-top: 12px;
+    margin-top: 4px;
+    padding-top: 8px;
     border-top: 1px solid rgb(255 255 255 / 20%);
 
     > div {
@@ -303,7 +303,7 @@ onUnmounted(() => {
   }
 
   &__feels {
-    margin-top: 12px;
+    margin-top: 4px;
     font-size: 12px;
     opacity: 0.7;
   }
@@ -317,12 +317,12 @@ onUnmounted(() => {
   &__error {
     margin-top: 8px;
     font-size: 11px;
-    color: #ffd6a5;
+    color: white;
   }
 }
 
 .spinning {
-  animation: spin 1s linear infinite;
+  animation: spin 3s linear infinite;
 }
 
 @keyframes spin {
