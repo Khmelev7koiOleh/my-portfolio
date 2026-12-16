@@ -50,9 +50,11 @@ function deleteItem(id: string) {
     selectedId.value = null;
   }
 }
+const check = ref(false);
 </script>
 
 <template>
+  <div data-no-drag @click="check = !check">{{ check }}</div>
   <div class="wrapper">
     <div class="trash-app" data-no-drag>
       <button

@@ -6,7 +6,6 @@ import FooterMenuBar from "./FooterMenuBar.vue";
 import CvApp from "../applications/CvApp.vue";
 import ProjectsApp from "../applications/ProjectsApp.vue";
 import PhotoApp from "../applications/PhotoApp.vue";
-import ContactApp from "../applications/ContactApp.vue";
 import TrashApp from "../applications/TrashApp.vue";
 import Chess from "../Chess.vue";
 

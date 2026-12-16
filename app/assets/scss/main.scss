@@ -13,3 +13,22 @@ body,
 body {
   overflow: hidden;
 }
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  /* Inherit typography and colors from parent */
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: inherit;
+
+  /* Normalize browser-specific quirks */
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
