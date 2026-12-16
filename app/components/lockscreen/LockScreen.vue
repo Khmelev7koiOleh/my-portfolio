@@ -49,7 +49,7 @@ onMounted(() => {
   overflow: hidden;
   opacity: 0;
   transition: opacity 1s ease;
-  background-image: url("../icons/lockscreen.png");
+  background-image: url("../lockscreen.webp");
 
   background-size: cover;
   background-position: center;

@@ -141,7 +141,7 @@ onMounted(() => {
   height: 100dvh;
   overflow: hidden;
 
-  background-image: url("/background.jpeg");
+  background-image: url("/background.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
