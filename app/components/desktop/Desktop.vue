@@ -69,16 +69,16 @@ function deleteItem(id: string) {
   }
 }
 
-const mounted = ref(false);
-onMounted(() => {
-  setTimeout(() => {
-    mounted.value = true;
-  }, 1);
-});
+// const mounted = ref(false);
+// onMounted(() => {
+//   setTimeout(() => {
+//     mounted.value = true;
+//   }, 1);
+// });
 </script>
 
 <template>
-  <main class="desktop" :class="mounted ? 'desktop--mounted' : ''">
+  <main class="desktop">
     <HeaderMenuBar v-if="!isMobile" />
 
     <div v-if="isMobile" class="desktop__time">{{ currentTime }}</div>
@@ -145,11 +145,11 @@ onMounted(() => {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  opacity: 0.1;
-  transition: opacity 1s ease-in;
-  &--mounted {
-    opacity: 1;
-  }
+  // opacity: 0.1;
+  // transition: opacity 1s ease-in;
+  // &--mounted {
+  //   opacity: 1;
+  // }
 
   &__time {
     display: flex;

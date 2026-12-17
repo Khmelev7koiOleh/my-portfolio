@@ -282,7 +282,7 @@ watch(
 <style scoped lang="scss">
 .desktop-icon {
   position: absolute;
-
+  z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
